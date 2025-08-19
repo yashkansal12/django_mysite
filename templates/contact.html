@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Contact us{% endblock title %}
+
+{% block body %}
+<div class="container my-4 text-center">
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" class="d-block w-100 mx-0" alt="...">
+<h2>Contact Us</h2>
+<form  method="post" action="/contact/" class="mt-4">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label for="name" class="form-label">Name</label>
+    <input type="text" class="form-control" id="name" name="name" placeholder="Enter your name" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="phone" class="form-label">Phone Number</label>
+    <input type="tel" class="form-control" id="phone" name="phone" placeholder="Enter your phone number" pattern="[0-9]{10}" required>
+    <div class="form-text">Enter a 10-digit phone number.</div>
+  </div>
+
+  <div class="mb-3">
+    <label for="email" class="form-label">Email</label>
+    <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="desc" class="form-label">Reason for Contact</label>
+    <textarea class="form-control" id="desc" name="desc" rows="4" placeholder="Write your reason here..." required></textarea>
+  </div>
+
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+</div>
+{% endblock body %}
